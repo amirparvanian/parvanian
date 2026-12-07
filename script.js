@@ -10,6 +10,8 @@ const pageProgress = document.querySelector('#pageProgress');
 const videoCurrent = document.querySelector('#videoCurrent');
 const videoDuration = document.querySelector('#videoDuration');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobileQuery = window.matchMedia('(max-width: 640px)');
+let mobilePlayback = mobileQuery.matches;
 let framePending = false;
 let desiredVideoTime = 0;
 let heroProgress = 0;
@@ -82,7 +84,7 @@ setLanguage('it');
 // Scroll position controls the clip timeline. Each seek advances only a small
 // step; the browser finishes decoding nearby keyframes before receiving the next.
 function nudgeVideoTowardScroll() {
-  if (!scrollVideo || reduceMotion || scrollVideo.readyState < 1 || scrollVideo.seeking || !Number.isFinite(scrollVideo.duration)) return;
+  if (!scrollVideo || mobilePlayback || reduceMotion || scrollVideo.readyState < 1 || scrollVideo.seeking || !Number.isFinite(scrollVideo.duration)) return;
   const remaining = desiredVideoTime - scrollVideo.currentTime;
   if (Math.abs(remaining) < .025) return;
   const step = Math.abs(remaining) < .16 ? remaining : clamp(remaining * .34, -.46, .46);
@@ -91,16 +93,61 @@ function nudgeVideoTowardScroll() {
   } catch (_) { /* Keep the poster visible if the browser cannot seek. */ }
 }
 
+function playMobileFilm() {
+  if (!scrollVideo || !mobilePlayback || reduceMotion) return;
+  scrollVideo.muted = true;
+  const playAttempt = scrollVideo.play();
+  if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+}
+
 if (scrollVideo) {
-  scrollVideo.pause();
+  if (!mobilePlayback || reduceMotion) scrollVideo.pause();
+  scrollVideo.addEventListener('loadeddata', () => scrollVideo.classList.add('is-ready'));
   scrollVideo.addEventListener('loadedmetadata', () => {
     videoDuration.textContent = formatClock(scrollVideo.duration);
-    desiredVideoTime = heroProgress * scrollVideo.duration;
-    nudgeVideoTowardScroll();
+    if (mobilePlayback) {
+      playMobileFilm();
+    } else {
+      desiredVideoTime = heroProgress * scrollVideo.duration;
+      nudgeVideoTowardScroll();
+      requestMotionUpdate();
+    }
+  });
+  scrollVideo.addEventListener('timeupdate', () => {
+    if (mobilePlayback && Number.isFinite(scrollVideo.duration) && scrollVideo.duration > 0) {
+      videoCurrent.textContent = formatClock(scrollVideo.currentTime);
+      filmProgress.style.width = `${(scrollVideo.currentTime / scrollVideo.duration * 100).toFixed(2)}%`;
+    }
+  });
+  scrollVideo.addEventListener('seeked', () => { if (!mobilePlayback) nudgeVideoTowardScroll(); });
+  scrollVideo.addEventListener('error', () => document.querySelector('.experience-stage').classList.add('video-fallback'));
+}
+
+if ('IntersectionObserver' in window && scrollVideo) {
+  const filmVisibilityObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!mobilePlayback || reduceMotion) return;
+      if (entry.isIntersecting) playMobileFilm();
+      else scrollVideo.pause();
+    });
+  }, { threshold: .12 });
+  filmVisibilityObserver.observe(experience);
+}
+
+if (mobileQuery.addEventListener) {
+  mobileQuery.addEventListener('change', (event) => {
+    mobilePlayback = event.matches;
+    if (mobilePlayback) {
+      playMobileFilm();
+    } else if (scrollVideo) {
+      scrollVideo.pause();
+      if (Number.isFinite(scrollVideo.duration) && scrollVideo.duration > 0) {
+        desiredVideoTime = heroProgress * scrollVideo.duration;
+        nudgeVideoTowardScroll();
+      }
+    }
     requestMotionUpdate();
   });
-  scrollVideo.addEventListener('seeked', nudgeVideoTowardScroll);
-  scrollVideo.addEventListener('error', () => document.querySelector('.experience-stage').classList.add('video-fallback'));
 }
 
 function updateMotion() {
@@ -108,25 +155,38 @@ function updateMotion() {
   const rect = experience.getBoundingClientRect();
   const range = Math.max(1, experience.offsetHeight - window.innerHeight);
   heroProgress = clamp(-rect.top / range, 0, 1);
-  filmProgress.style.width = `${(heroProgress * 100).toFixed(2)}%`;
 
-  if (!reduceMotion) {
-    if (scrollVideo && Number.isFinite(scrollVideo.duration) && scrollVideo.duration > 0) {
-      desiredVideoTime = heroProgress * scrollVideo.duration;
-      videoCurrent.textContent = formatClock(desiredVideoTime);
-      nudgeVideoTowardScroll();
+  if (mobilePlayback) {
+    // Mobile uses a normal-flow hero with muted playback while visible, avoiding a sticky scroll trap.
+    experience.style.setProperty('--video-scale', '1.025');
+    experience.style.setProperty('--video-x', '0%');
+    experience.style.setProperty('--video-y', '0%');
+    experience.style.setProperty('--copy-opacity', '1');
+    experience.style.setProperty('--copy-y', '0px');
+    experience.style.setProperty('--footer-opacity', '1');
+    experience.style.setProperty('--footer-y', '0px');
+    experience.style.setProperty('--frame-rotate', '0deg');
+    experience.style.setProperty('--frame-opacity', '.32');
+  } else {
+    filmProgress.style.width = `${(heroProgress * 100).toFixed(2)}%`;
+    if (!reduceMotion) {
+      if (scrollVideo && Number.isFinite(scrollVideo.duration) && scrollVideo.duration > 0) {
+        desiredVideoTime = heroProgress * scrollVideo.duration;
+        videoCurrent.textContent = formatClock(desiredVideoTime);
+        nudgeVideoTowardScroll();
+      }
+      const slowDolly = 1.025 + heroProgress * .045;
+      experience.style.setProperty('--video-scale', slowDolly.toFixed(3));
+      experience.style.setProperty('--video-x', `${(-heroProgress * .5).toFixed(2)}%`);
+      experience.style.setProperty('--video-y', `${(-heroProgress * .45).toFixed(2)}%`);
+      const textFade = smoothstep(.2, .95, heroProgress);
+      experience.style.setProperty('--copy-opacity', (1 - textFade * .82).toFixed(3));
+      experience.style.setProperty('--copy-y', `${(-heroProgress * 32).toFixed(1)}px`);
+      experience.style.setProperty('--footer-opacity', (1 - smoothstep(.03, .35, heroProgress)).toFixed(3));
+      experience.style.setProperty('--footer-y', `${(heroProgress * 12).toFixed(1)}px`);
+      experience.style.setProperty('--frame-rotate', `${((heroProgress - .5) * -.8).toFixed(2)}deg`);
+      experience.style.setProperty('--frame-opacity', (.32 - heroProgress * .12).toFixed(3));
     }
-    const slowDolly = 1.025 + heroProgress * .045;
-    experience.style.setProperty('--video-scale', slowDolly.toFixed(3));
-    experience.style.setProperty('--video-x', `${(-heroProgress * .5).toFixed(2)}%`);
-    experience.style.setProperty('--video-y', `${(-heroProgress * .45).toFixed(2)}%`);
-    const textFade = smoothstep(.2, .95, heroProgress);
-    experience.style.setProperty('--copy-opacity', (1 - textFade * .82).toFixed(3));
-    experience.style.setProperty('--copy-y', `${(-heroProgress * 32).toFixed(1)}px`);
-    experience.style.setProperty('--footer-opacity', (1 - smoothstep(.03, .35, heroProgress)).toFixed(3));
-    experience.style.setProperty('--footer-y', `${(heroProgress * 12).toFixed(1)}px`);
-    experience.style.setProperty('--frame-rotate', `${((heroProgress - .5) * -.8).toFixed(2)}deg`);
-    experience.style.setProperty('--frame-opacity', (.32 - heroProgress * .12).toFixed(3));
   }
   updateHeader();
 }
