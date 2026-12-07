@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b100e">
+  <meta name="description" content="Amir Parvanian — ristrutturazioni e manutenzione a Torino. Dalla struttura alle finiture, ogni fase seguita con cura.">
+  <meta property="og:title" content="Amir Parvanian | Ristrutturazioni a Torino">
+  <meta property="og:description" content="Dalla struttura alle finiture. Un percorso di ristrutturazione guidato dallo scorrimento.">
+  <meta property="og:type" content="website">
+  <title>Amir Parvanian | Ristrutturazioni a Torino</title>
+  <link rel="icon" href="./assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./assets/video-poster.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body data-language="it">
+  <a class="skip-link" href="#experience"><span data-lang="it">Vai al percorso</span><span data-lang="en">Skip to the journey</span></a>
+  <div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Amir Parvanian — home">
+      <img class="brand-logo" src="./assets/brand/brand-logo-gold.svg" width="339" height="250" alt="">
+      <span class="brand-copy">
+        <strong>AMIR PARVANIAN</strong>
+        <small><span data-lang="it">RISTRUTTURAZIONI · TORINO</span><span data-lang="en">RENOVATION · TURIN</span></small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#process"><span data-lang="it">Il percorso</span><span data-lang="en">The journey</span></a>
+      <a href="#about"><span data-lang="it">Chi sono</span><span data-lang="en">About</span></a>
+      <a href="#contact"><span data-lang="it">Contatti</span><span data-lang="en">Contact</span></a>
+    </nav>
+    <div class="header-actions">
+      <div class="language-switch" role="group" aria-label="Language">
+        <button class="lang-btn is-active" type="button" data-set-lang="it" aria-pressed="true">IT</button>
+        <span aria-hidden="true">/</span>
+        <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="header-cta" href="#contact"><span data-lang="it">Sopralluogo</span><span data-lang="en">Site visit</span><b aria-hidden="true">↗</b></a>
+      <button class="menu-toggle" type="button" aria-label="Apri menu" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#process"><span data-lang="it">Il percorso</span><span data-lang="en">The journey</span><b>↗</b></a>
+      <a href="#about"><span data-lang="it">Chi sono</span><span data-lang="en">About</span><b>↗</b></a>
+      <a href="#contact"><span data-lang="it">Contatti</span><span data-lang="en">Contact</span><b>↗</b></a>
+      <a href="tel:+393516419842">+39 351 641 9842</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="experience" id="experience" aria-label="Scroll-controlled renovation film">
+      <div class="experience-stage" id="experienceStage">
+        <div class="video-poster-layer" aria-hidden="true">
+          <img src="./assets/video-poster.jpg" alt="" width="720" height="1280" fetchpriority="high">
+        </div>
+        <video class="experience-video" id="scrollVideo" muted playsinline webkit-playsinline preload="metadata" poster="./assets/video-poster.jpg" tabindex="-1" aria-hidden="true">
+          <source data-desktop-src="./assets/scroll-film.mp4" data-mobile-src="./assets/scroll-film-mobile.mp4" type="video/mp4">
+        </video>
+        <div class="experience-overlay" aria-hidden="true"></div>
+        <div class="experience-frame" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="gold-dot"></span><span data-lang="it">RISTRUTTURAZIONI · TORINO</span><span data-lang="en">RENOVATION · TURIN</span></p>
+          <h1><span data-lang="it">Una casa nuova,<br>da una base <em>solida.</em></span><span data-lang="en">A renewed home,<br>built on a <em>solid</em> base.</span></h1>
+          <p class="hero-description"><span data-lang="it">Dalla struttura alle finiture, ogni fase prende forma con cura. Scorri per seguire il percorso.</span><span data-lang="en">From structure to finishes, every stage takes shape with care. Scroll to follow the journey.</span></p>
+          <div class="hero-tags" aria-label="Services">
+            <span><b>01</b><span data-lang="it">Muratura</span><span data-lang="en">Masonry</span></span>
+            <span><b>02</b><span data-lang="it">Impianti</span><span data-lang="en">Systems</span></span>
+            <span><b>03</b><span data-lang="it">Finiture</span><span data-lang="en">Finishes</span></span>
+          </div>
+          <a class="hero-cta" href="#contact"><span data-lang="it">Parliamo del tuo progetto</span><span data-lang="en">Let’s discuss your project</span><b aria-hidden="true">↗</b></a>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-signature"><span class="signature-mark">AP</span><span><strong>AMIR PARVANIAN</strong><small>TORINO · ITALIA</small></span></div>
+          <div class="scroll-prompt"><span data-lang="it">SCORRI</span><span data-lang="en">SCROLL</span><i aria-hidden="true"></i></div>
+          <div class="film-clock"><span id="videoCurrent">00:00</span><i></i><span id="videoDuration">00:28</span></div>
+        </div>
+        <div class="film-progress" aria-hidden="true"><span id="filmProgress"></span></div>
+        <p class="media-status" id="mediaStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="process-section section-pad" id="process">
+      <div class="section-heading">
+        <p class="section-index"><span>01 — 08</span><i></i><span data-lang="it">IL PERCORSO</span><span data-lang="en">THE JOURNEY</span></p>
+        <p class="side-note"><span data-lang="it">TORINO E PROVINCIA</span><span data-lang="en">TURIN AND NEARBY</span></p>
+      </div>
+      <div class="process-intro">
+        <div>
+          <p class="eyebrow"><span class="gold-dot"></span><span data-lang="it">DALLA STRUTTURA ALLE FINITURE</span><span data-lang="en">FROM STRUCTURE TO FINISHES</span></p>
+          <h2><span data-lang="it">Ogni fase,<br>al suo <em>posto.</em></span><span data-lang="en">Every stage,<br>in its <em>place.</em></span></h2>
+        </div>
+        <p class="section-lead"><span data-lang="it">Un unico riferimento, dall’inizio alla consegna. Scopri le lavorazioni e la cura dietro ogni dettaglio.</span><span data-lang="en">One point of contact, from the first step to handover. Explore the work and care behind every detail.</span></p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <figure><img src="./assets/renovation/01-structure-premium.jpg" alt="Struttura in calcestruzzo e muratura in costruzione" width="1200" height="840" loading="lazy"><span class="step-number">01</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">STRUTTURA</span><span data-lang="en">STRUCTURE</span></p><h3><span data-lang="it">Una base solida.</span><span data-lang="en">A solid foundation.</span></h3><p><span data-lang="it">Muratura, tetti e calcestruzzo definiscono la casa e preparano i passaggi successivi.</span><span data-lang="en">Masonry, roofs and concrete define the home and prepare the next stages.</span></p><div class="step-services"><span data-lang="it">Muratura</span><span data-lang="en">Masonry</span><span data-lang="it">Tetti e calcestruzzo</span><span data-lang="en">Roofs & concrete</span></div></div>
+        </article>
+        <article class="step-card">
+          <figure><img src="./assets/renovation/02-envelope-premium.jpg" alt="Cappotto termico in lavorazione su una facciata" width="1200" height="840" loading="lazy"><span class="step-number">02</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">INVOLUCRO</span><span data-lang="en">ENVELOPE</span></p><h3><span data-lang="it">La casa si protegge.</span><span data-lang="en">Protecting the home.</span></h3><p><span data-lang="it">Cappotto, facciate e guaine migliorano la protezione e preparano le superfici.</span><span data-lang="en">Insulation, façades and membranes protect the home and prepare each surface.</span></p><div class="step-services"><span data-lang="it">Cappotto e facciate</span><span data-lang="en">Insulation & façades</span><span data-lang="it">Guaine</span><span data-lang="en">Waterproofing</span></div></div>
+        </article>
+        <article class="step-card">
+          <figure><img src="./assets/renovation/06-plumbing-roughin-clean-radiator.jpg" alt="Impianto idraulico prima della chiusura delle pareti" width="1200" height="840" loading="lazy"><span class="step-number">03</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">IMPIANTI</span><span data-lang="en">SYSTEMS</span></p><h3><span data-lang="it">Quello che non vedi.</span><span data-lang="en">What you don’t see.</span></h3><p><span data-lang="it">Idraulica, riscaldamento e scarichi si collegano prima di chiudere le pareti.</span><span data-lang="en">Plumbing, heating and drainage are installed before the walls are closed.</span></p><div class="step-services"><span data-lang="it">Idraulica e termica</span><span data-lang="en">Plumbing & heating</span><span data-lang="it">Sanitari</span><span data-lang="en">Sanitary</span></div></div>
+        </article>
+        <article class="step-card">
+          <figure><img src="./assets/renovation/07-electrical-unfinished-floor.jpg" alt="Cavi e canaline dell’impianto elettrico" width="1200" height="840" loading="lazy"><span class="step-number">04</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">ELETTRICO</span><span data-lang="en">ELECTRICAL</span></p><h3><span data-lang="it">La luce segue il progetto.</span><span data-lang="en">Light follows the plan.</span></h3><p><span data-lang="it">Canaline, cavi e punti luce vengono predisposti con precisione, prima delle finiture.</span><span data-lang="en">Conduits, cables and lighting points are carefully prepared before the finishes.</span></p><div class="step-services"><span data-lang="it">Impianti elettrici</span><span data-lang="en">Electrical systems</span></div></div>
+        </article>
+        <article class="step-card">
+          <figure><img src="./assets/renovation/05-walls-prepaint-unfinished-floor.jpg" alt="Parete in cartongesso pronta per la rasatura" width="1200" height="840" loading="lazy"><span class="step-number">05</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">PARETI</span><span data-lang="en">WALLS</span></p><h3><span data-lang="it">Strato dopo strato.</span><span data-lang="en">Layer by layer.</span></h3><p><span data-lang="it">Cartongesso, isolamento e rasatura chiudono gli impianti e preparano una superficie uniforme.</span><span data-lang="en">Drywall, insulation and skim coat close the systems and create a smooth surface.</span></p><div class="step-services"><span data-lang="it">Cartongesso</span><span data-lang="en">Drywall</span><span data-lang="it">Rasatura</span><span data-lang="en">Skim coat</span></div></div>
+        </article>
+        <article class="step-card">
+          <figure><img src="./assets/renovation/interior-final-unfinished-floor.jpg" alt="Parete rasata pronta per essere dipinta" width="1200" height="840" loading="lazy"><span class="step-number">06</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">COLORE</span><span data-lang="en">COLOUR</span></p><h3><span data-lang="it">La stanza prende vita.</span><span data-lang="en">The room comes to life.</span></h3><p><span data-lang="it">Fondo, pittura e finiture portano luce e carattere negli ambienti.</span><span data-lang="en">Primer, paint and finishes bring light and character into each room.</span></p><div class="step-services"><span data-lang="it">Imbiancatura</span><span data-lang="en">Painting</span></div></div>
+        </article>
+        <article class="step-card">
+          <figure><img src="./assets/renovation/07-floors-painted.jpg" alt="Posa di piastrelle e pavimentazione" width="1200" height="840" loading="lazy"><span class="step-number">07</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">SUPERFICI</span><span data-lang="en">SURFACES</span></p><h3><span data-lang="it">Ogni superficie trova il suo ritmo.</span><span data-lang="en">Every surface finds its rhythm.</span></h3><p><span data-lang="it">Piastrelle e pavimenti vengono posati con cura e precisione.</span><span data-lang="en">Tiles and flooring are laid with care and precision.</span></p><div class="step-services"><span data-lang="it">Piastrelle</span><span data-lang="en">Tiles</span><span data-lang="it">Pavimenti</span><span data-lang="en">Flooring</span></div></div>
+        </article>
+        <article class="step-card">
+          <figure><img src="./assets/renovation/08-entry-painted.jpg" alt="Ingresso ristrutturato e completato" width="1200" height="840" loading="lazy"><span class="step-number">08</span></figure>
+          <div class="step-copy"><p class="step-label"><span data-lang="it">CONSEGNA</span><span data-lang="en">HANDOVER</span></p><h3><span data-lang="it">Ultimi dettagli. Casa pronta.</span><span data-lang="en">Final details. Home ready.</span></h3><p><span data-lang="it">Regolazioni, sigillature e controllo finale completano l’intervento.</span><span data-lang="en">Adjustments, sealing and a final check complete the project.</span></p><div class="step-services"><span data-lang="it">Manutenzione</span><span data-lang="en">Maintenance</span><span data-lang="it">Porte blindate</span><span data-lang="en">Security doors</span></div></div>
+        </article>
+      </div>
+      <div class="process-note"><span aria-hidden="true">✳</span><p><span data-lang="it">Dalla prima valutazione alla consegna, un unico riferimento per ogni fase.</span><span data-lang="en">From the first assessment to handover, one point of contact at every stage.</span></p><a href="#contact"><span data-lang="it">Parliamo del progetto</span><span data-lang="en">Discuss your project</span><b>↗</b></a></div>
+    </section>
+
+    <section class="about-section section-pad" id="about">
+      <div class="about-grid" aria-hidden="true"></div>
+      <div class="about-layout">
+        <div class="about-heading">
+          <p class="section-index"><span>09</span><i></i><span data-lang="it">ESPERIENZA E METODO</span><span data-lang="en">EXPERIENCE & METHOD</span></p>
+          <h2><span data-lang="it">Chi <em>sono.</em></span><span data-lang="en">About <em>me.</em></span></h2>
+          <p class="about-lead"><span data-lang="it">Competenza tecnica, esperienza sul campo e visione architettonica per seguire ogni intervento con attenzione.</span><span data-lang="en">Technical expertise, hands-on experience and architectural vision, applied with care to every project.</span></p>
+          <div class="about-facts">
+            <div><strong>31</strong><span data-lang="it">anni</span><span data-lang="en">years</span></div>
+            <div><strong>Torino</strong><span data-lang="it">base operativa</span><span data-lang="en">based in Turin</span></div>
+            <div><strong>2</strong><span data-lang="it">lauree</span><span data-lang="en">degrees</span></div>
+            <div><strong>6+</strong><span data-lang="it">anni sul campo</span><span data-lang="en">years on site</span></div>
+          </div>
+        </div>
+        <div class="about-copy">
+          <span class="about-rule"></span>
+          <div data-lang="it" class="language-copy">
+            <p>Ciao, sono Amir, ho 31 anni e vivo a Torino. Ho una laurea in ingegneria civile e una laurea magistrale in architettura. Da oltre sei anni lavoro sul campo in diverse zone, occupandomi di lavori edili e ristrutturazioni.</p>
+            <p>Lavoro come imbianchino, muratore e piastrellista e mi occupo anche di cartongesso e manutenzione della casa. Unisco l’esperienza pratica alla conoscenza delle tecniche costruttive per trovare la soluzione più adatta e realizzarla con cura.</p>
+            <p>Utilizzo tecniche professionali e aggiornate. Ascolto le tue esigenze e ti consiglio soluzioni adatte, cercando di contenere i costi il più possibile.</p>
+          </div>
+          <div data-lang="en" class="language-copy">
+            <p>Hi, I’m Amir. I’m 31 and based in Turin. I hold degrees in Civil Engineering and Architecture, and have spent more than six years working on building and renovation projects.</p>
+            <p>I work as a painter, bricklayer and tiler, and also take care of drywall and home maintenance. I combine hands-on experience with construction knowledge to find the right solution and deliver it with care.</p>
+            <p>I use professional, up-to-date techniques, listen to your needs and recommend suitable options while keeping costs under control.</p>
+          </div>
+          <a class="about-link" href="#contact"><span data-lang="it">Raccontami il tuo progetto</span><span data-lang="en">Tell me about your project</span><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact">
+      <div class="contact-grid" aria-hidden="true"></div>
+      <div class="contact-layout">
+        <div class="contact-intro">
+          <p class="section-index"><span>10</span><i></i><span data-lang="it">IL PROSSIMO PROGETTO</span><span data-lang="en">THE NEXT PROJECT</span></p>
+          <h2><span data-lang="it">Parliamo<br>della <em>tua casa.</em></span><span data-lang="en">Let’s talk<br>about <em>your home.</em></span></h2>
+          <p class="contact-lead"><span data-lang="it">Raccontami cosa vuoi realizzare a Torino o in provincia. Il modulo prepara un messaggio WhatsApp: nessun dato viene salvato sul sito.</span><span data-lang="en">Tell me what you want to build in Turin or nearby. The form prepares a WhatsApp message; no details are stored on this site.</span></p>
+          <div class="contact-direct">
+            <a href="tel:+393516419842"><small><span data-lang="it">TELEFONO</span><span data-lang="en">PHONE</span></small><strong>+39 351 641 9842</strong><b>↗</b></a>
+            <div><small>AREA</small><strong><span data-lang="it">Torino e provincia</span><span data-lang="en">Turin and nearby</span></strong></div>
+          </div>
+        </div>
+        <form class="contact-form" id="quoteForm">
+          <div class="form-heading"><span><span data-lang="it">LA TUA RICHIESTA</span><span data-lang="en">YOUR ENQUIRY</span></span><span>01 / 03</span></div>
+          <div class="form-row">
+            <label><span data-lang="it">Nome e cognome</span><span data-lang="en">Full name</span><input type="text" name="name" required autocomplete="name" data-placeholder-it="Come ti chiami?" data-placeholder-en="What is your name?" placeholder="Come ti chiami?"></label>
+            <label><span data-lang="it">Telefono</span><span data-lang="en">Phone</span><input type="tel" name="phone" required autocomplete="tel" data-placeholder-it="Il tuo numero" data-placeholder-en="Your number" placeholder="Il tuo numero"></label>
+          </div>
+          <label><span data-lang="it">Tipo di intervento</span><span data-lang="en">Type of work</span>
+            <select name="service" required>
+              <option value="" data-it="Seleziona un servizio" data-en="Select a service">Seleziona un servizio</option>
+              <option value="Muratura e struttura" data-it="Muratura e struttura" data-en="Masonry and structure">Muratura e struttura</option>
+              <option value="Cappotto, facciata e guaina" data-it="Cappotto, facciata e guaina" data-en="Insulation, façade and waterproofing">Cappotto, facciata e guaina</option>
+              <option value="Impianti idraulici e termici" data-it="Impianti idraulici e termici" data-en="Plumbing and heating systems">Impianti idraulici e termici</option>
+              <option value="Servizi elettrici" data-it="Servizi elettrici" data-en="Electrical services">Servizi elettrici</option>
+              <option value="Cartongesso e rasatura" data-it="Cartongesso e rasatura" data-en="Drywall and skim coat">Cartongesso e rasatura</option>
+              <option value="Imbiancatura" data-it="Imbiancatura" data-en="Painting">Imbiancatura</option>
+              <option value="Piastrelle e pavimenti" data-it="Piastrelle e pavimenti" data-en="Tiles and flooring">Piastrelle e pavimenti</option>
+              <option value="Ristrutturazione completa" data-it="Ristrutturazione completa" data-en="Complete renovation">Ristrutturazione completa</option>
+            </select>
+          </label>
+          <label><span data-lang="it">Il progetto</span><span data-lang="en">Your project</span><textarea name="message" rows="4" required data-placeholder-it="Dove si trova l’immobile? Che lavoro vuoi realizzare?" data-placeholder-en="Where is the property? What work would you like done?" placeholder="Dove si trova l’immobile? Che lavoro vuoi realizzare?"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span><span data-lang="it">Acconsento ad aprire WhatsApp con i dati inseriti.</span><span data-lang="en">I agree to open WhatsApp with the details entered.</span></span></label>
+          <button class="form-submit" type="submit"><span data-lang="it">Prepara la richiesta</span><span data-lang="en">Prepare request</span><b aria-hidden="true">↗</b></button>
+          <small class="form-note"><span data-lang="it">Invierai il messaggio solo dopo la conferma su WhatsApp.</span><span data-lang="en">The message is sent only after you confirm it in WhatsApp.</span></small>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-pad">
+    <div class="footer-brand"><img class="brand-logo" src="./assets/brand/brand-logo-gold.svg" width="339" height="250" alt=""><p><strong>AMIR PARVANIAN</strong><small><span data-lang="it">Ristrutturazioni & manutenzione</span><span data-lang="en">Renovation & maintenance</span></small></p></div>
+    <nav class="footer-nav" aria-label="Footer navigation"><a href="#process"><span data-lang="it">Percorso</span><span data-lang="en">Journey</span></a><a href="#about"><span data-lang="it">Chi sono</span><span data-lang="en">About</span></a><a href="#contact"><span data-lang="it">Contatti</span><span data-lang="en">Contact</span></a><a href="tel:+393516419842">+39 351 641 9842</a></nav>
+    <p class="footer-meta">Torino, Italia<br>© <span id="year"></span> Amir Parvanian</p>
+  </footer>
+
+  <a class="whatsapp-fab" href="https://wa.me/393516419842" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .2 5.3.2 11.9c0 2.1.6 4.2 1.6 6L.1 24l6.3-1.6a12 12 0 0 0 5.7 1.4h.1c6.5 0 11.8-5.3 11.8-11.9 0-3.2-1.2-6.2-3.5-8.4Zm-8.3 18.3h-.1c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.5 4.6Zm5.4-7.3c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-.9-2.2c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.1.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.7-.7 1.9-1.3.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"></path></svg>
+  </a>
+</body>
+</html>
